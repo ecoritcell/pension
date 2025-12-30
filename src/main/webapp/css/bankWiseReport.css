@@ -1,0 +1,39 @@
+@charset "UTF-8";
+
+#div_scrollform{
+	margin: auto;
+	width: 100%;
+}
+
+#div_content{
+	margin: auto;
+	width: 100%;
+	text-align: center;
+	
+}
+
+/*#tbl_data{
+	border-collapse: collapse;
+	width: 100%;
+}*/
+
+
+.tableDesign thead tr:nth-child(even) th:nth-child(n+4):nth-child(-n+9),
+.tableDesign tbody td:nth-child(n+4):nth-child(-n+9) {
+    background-color: #993366;   /* Light blue — change as needed */
+    color: white;
+}
+
+
+/* Columns 7 to 12 */
+.tableDesign  thead tr:nth-child(even) th:nth-child(n+10):nth-child(-n+15),
+.tableDesign  tbody td:nth-child(n+10):nth-child(-n+15) {
+    background-color: #336600;   /* Light yellow — change as needed */
+    color: white;
+}
+
+.tableDesign  tfoot td:nth-child(n+2):nth-child(-n+13){
+	background-color: #996600;
+}
+
+
