@@ -36,7 +36,7 @@
 		
 		<div id="div_content">
 			
-			<table id="tbl_data" class="tableDesign">
+			<table id="tbl_data" class="rounded-table">
 				<thead>
 					<tr>
 						<th>Sl No.</th>

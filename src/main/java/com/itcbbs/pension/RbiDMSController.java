@@ -4,12 +4,14 @@ import java.sql.Date;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,35 +31,67 @@ public class RbiDMSController {
 	RbiDMSService rds;
 	
 	
-	@PostMapping("/insertdms")
-	public Map<String, Object> insertDms(@RequestBody RbiDMA rbidao) {
+	@PostMapping("/insertUpdateDms")
+	public Map<String, Object> insertUpdateDms(@RequestParam("user_action") String action, @ModelAttribute RbiDMA rbidao) {
 		
 		Map<String, Object> response = new HashMap<>();		
 		try {
 			
-			int bankid = rbidao.getBankid();
-			String period = rbidao.getRbidmaperiod();
-			String transdate = rbidao.getTransdate();
-			int isexist = rds.checkRbiRecordExistOrNot(bankid,period,transdate );
-			if(isexist == 0 ) {
-				
-				RbiDMA rbiobj = rds.insertNewRbiDMS(rbidao);
-				
-				  if (rbiobj == null) { 
-					  response.put("status", "error");
-					  response.put("msg", "Exception occured");
-				  } else {
-				  
-					  response.put("status", "success");
-					  response.put("msg", "success");
-					  response.put("data", rbiobj);
-				  }
-			}else {
-				
-				response.put("status", "record already exist");								
-				
-			}
+			System.out.println("user action = "+action);
 			
+			if(action.equalsIgnoreCase("submit")) {
+				
+				int bankid = rbidao.getBankid(); 
+				String period = rbidao.getRbidmaperiod();
+				String transdate = rbidao.getTransdate(); 
+				int isexist =  rds.checkRbiRecordExistOrNot(bankid,period,transdate); 
+				if(isexist == 0 ) {
+				  
+				  RbiDMA rbiobj = rds.insertUpdateNewRbiDMS(rbidao);				  
+				  if (rbiobj == null) { 
+					  response.put("status", "error"); 
+					  response.put("msg", "Exception occured"); 
+				  } else {				  
+					  response.put("status", "success"); 
+					  response.put("msg", "success");
+					  response.put("data", rbiobj); 
+				  } 
+				}
+				else {				  
+				  response.put("status", "record already exist");				 
+				}
+				
+			}else if(action.equalsIgnoreCase("update")) {
+				
+				RbiDMA rbiobj = rds.insertUpdateNewRbiDMS(rbidao);				  
+				  if (rbiobj == null) { 
+					  response.put("status", "error"); 
+					  response.put("msg", "Exception occured");
+					  
+				  } else {				
+					  
+					  response.put("status", "success"); 
+					  response.put("msg", "success");
+					  response.put("data", rbiobj); 
+				  } 
+				
+			}else if(action.equalsIgnoreCase("delete")) {
+				
+				System.out.println("rbidao.getRecordid() = " +rbidao.getRecordid());
+				boolean isdeleted = rds.deleteRbiDMSByRecordId(rbidao.getRecordid());				  
+				  if (isdeleted) { 
+					  
+					  response.put("status", "success"); 
+					  response.put("msg", "success");
+					  
+				  } else {				
+					  
+					  response.put("status", "error"); 
+					  response.put("msg", "Exception occured.");
+
+				  } 
+				
+			}			
 			  
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -114,32 +148,24 @@ public class RbiDMSController {
 		 
 	}
 	
-	@GetMapping("/getRbiDmaPeriodsByBankid")
-	public Map<String, Object> getRbiDmaPeriods(@RequestParam("bankid") int  bankid) {
+	@GetMapping("/getExistingRbiDmaPeriodByBankidAndYear")
+	public Map<String, Object> getRbiDmaPeriods(@RequestParam("bankid") int  bankid,@RequestParam("dma_year") String  year) {
 
 		Map<String, Object> response = new HashMap<>();		
 		
 		try {
 			
-			List<String> yearMonthList = new ArrayList<>();
-			LocalDate currentDate = LocalDate.now();
-			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMM");
-
-			// Get last 6 months including current month
-			for (int i = 5; i >= 0; i--) {
-				LocalDate pastDate = currentDate.minusMonths(i);
-				String yearMonth = pastDate.format(formatter);
-				yearMonthList.add(yearMonth);
+			List<String> monthList = new ArrayList<>(Arrays.asList("01","02","03","04","05","06","07","08","09","10","11","12"));
+						
+			List<String> existPeriodList = rds.getExistingRbiDmaPeriodByBankidAndYear(bankid,year);
+			
+			for (String month : existPeriodList) {
+				if(monthList.contains(month))
+					monthList.remove(month);
 			}
 			
-			String str_yearmonthcombined = String.join(",", yearMonthList);		
-			List<String> existPeriodList = rds.getExistingRbiDmaPeriodByBankid(bankid,str_yearmonthcombined);
-			yearMonthList.removeAll(existPeriodList);
-			
-			System.out.println("yearMonthList ="+yearMonthList);
-			
 			response.put("status", "success");
-			response.put("data", yearMonthList);
+			response.put("data", monthList);
 			
 		} catch (Exception e) {
 			response.put("status", "error");

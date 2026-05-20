@@ -16,7 +16,7 @@ public interface PensionerRepository extends JpaRepository<Pensioner, Integer>{
 	public List<Pensioner> findAll();
 	
 	@Procedure(procedureName = "getAllPensioners")
-	List<Pensioner> getAllPensioners();
+	List<Pensioner> getAllPensioners(int pagesize, int offset);
 	
 	@Procedure(procedureName = "getPensionerDetails")
 	List<Pensioner> getPensionerDetails(String ppono);

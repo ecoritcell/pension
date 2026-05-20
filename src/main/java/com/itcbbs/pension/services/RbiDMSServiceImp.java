@@ -18,16 +18,25 @@ public class RbiDMSServiceImp implements RbiDMSService{
 	RbiDMSRepository rbiRepo;
 	
 	@Transactional
-	public RbiDMA insertNewRbiDMS(RbiDMA rbidmsObj) {	
+	public RbiDMA insertUpdateNewRbiDMS(RbiDMA rbidmsObj) {	
 		
 		RbiDMA savedRbiObj =  rbiRepo.save(rbidmsObj);
 		return savedRbiObj;
 	}
 
 	@Transactional
-	public List<String> getExistingRbiDmaPeriodByBankid(int bankid, String period_list){
+	public boolean deleteRbiDMSByRecordId(int record_id) {
 		
-		List<String> existingPeriodList = rbiRepo.getExistingRbiDmaPeriodByBankid(bankid,period_list);
+		 if (rbiRepo.existsByRecordid(record_id)) {
+		        rbiRepo.deleteByRecordid(record_id);
+		        return true;
+		    }
+		    return false;
+	}
+	@Transactional
+	public List<String> getExistingRbiDmaPeriodByBankidAndYear(int bankid, String year){
+		
+		List<String> existingPeriodList = rbiRepo.getExistingRbiDmaPeriodByBankidAndYear(bankid,year);
 		return existingPeriodList;
 		
 	}

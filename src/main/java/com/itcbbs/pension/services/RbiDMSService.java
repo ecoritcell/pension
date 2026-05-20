@@ -9,8 +9,9 @@ import com.itcbbs.pension.dao.ReconilationProjection;
 
 public interface RbiDMSService {
 
-	public RbiDMA  insertNewRbiDMS(RbiDMA rbidmsObj);	
-	public List<String> getExistingRbiDmaPeriodByBankid(int bankid, String period_list);
+	public RbiDMA  insertUpdateNewRbiDMS(RbiDMA rbidmsObj);	
+	public boolean  deleteRbiDMSByRecordId(int record_id);	
+	public List<String> getExistingRbiDmaPeriodByBankidAndYear(int bankid, String year);
 	public List<RbiDMA> getRbiDmaDataByBankidAndPeriod(int bankid, String rbi_period, int isconfirmed);
 	
 	public int checkRbiRecordExistOrNot(int bankid, String period, String trnsdate);

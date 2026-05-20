@@ -20,8 +20,11 @@ public interface RbiDMSRepository extends JpaRepository<RbiDMA, Integer>{
 	@Override
 	public List<RbiDMA> findAll();	
 	
-	@Procedure(procedureName = "getExistingRbiDmaPeriodByBankid")
-	List<String> getExistingRbiDmaPeriodByBankid(int bankid,String period_list);
+	public boolean existsByRecordid(int recordid);
+	public void deleteByRecordid(int recordid);
+	
+	@Procedure(procedureName = "getExistingRbiDmaPeriodByBankidAndYear")
+	List<String> getExistingRbiDmaPeriodByBankidAndYear(int bankid,String year);
 	
 	@Procedure(procedureName = "getRbiDmaDataByBankidAndPeriod")
 	List<RbiDMA> getRbiDmaDataByBankidAndPeriod(int bankid, String rbi_period,int isconfirmed);

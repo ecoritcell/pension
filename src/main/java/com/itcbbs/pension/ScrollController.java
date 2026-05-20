@@ -46,51 +46,19 @@ public class ScrollController {
 	@Autowired 
 	ScrollService ss;	
 	
-	@GetMapping("/getYearMonthListByBankid")
-    public List<String> getYearMonthListByBankid(@RequestParam("bankid") int  bankid) {
+	@GetMapping("/getMonthsForBankAndYear")
+    public List<String> getMonthsForBankAndYear(@RequestParam("calender_year") String  year, @RequestParam("bankid") int  bankid) {
 		
-		List<String> yearMonthList = new ArrayList<>();
-		System.out.println("getYearMonthListByBankid = " +bankid);
-		String maxYearMonth= ss.getMaxScrollYearMonthForBank(bankid); 
-		if(maxYearMonth.length() == 0) {
-
-			LocalDate currentDate = LocalDate.now();
-			// Formatter for Year-Month text (e.g. "2025-09" or "Sep-2025")
-			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMM");
-
-			// Print last 6 months including current month
-			for (int i = 5; i >= 0; i--) {
-				LocalDate pastDate = currentDate.minusMonths(i);
-				String yearMonth = pastDate.format(formatter);
-				System.out.println(yearMonth);
-				yearMonthList.add(yearMonth);
-			}
-		}else {
-			
-			// Example input string
-	        String input = maxYearMonth;  // Jan-2025
-
-	        // Formatter for output
-	        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMM");
-
-	        // Parse the input into YearMonth
-	        YearMonth start = YearMonth.parse(input,formatter);
-	        
-	        // Get current year-month
-	        YearMonth current = YearMonth.now();
-
-	        // Loop from start till current
-	        YearMonth temp = start.plusMonths(1);
-	        while (!temp.isAfter(current)) {	            
-	            String strYearMonth = temp.format(formatter);
-	            System.out.println("strYearMonth = "+strYearMonth);
-	            yearMonthList.add(strYearMonth);
-	            temp = temp.plusMonths(1);
-	        }
-			
+		System.out.println("getMonthsForBankAndYear = " +bankid +"year = "+year);
+		List<String> monthList = new ArrayList<>(Arrays.asList("01","02","03","04","05","06","07","08","09","10","11","12"));
+		List<String> monthListDB= ss.getMonthsForBankAndYear(bankid,year); 
+		
+		for (String month : monthListDB) {
+			if(monthList.contains(month))
+				monthList.remove(month);
 		}
 		
-        return yearMonthList;
+        return monthList;
     }
 	
 	
@@ -853,7 +821,8 @@ public class ScrollController {
 	@PostMapping("/uploadScrollData")
     public Map<String, Object> uploadScrollData(@RequestParam("scroll-file") MultipartFile file,
     										@RequestParam("banks") String bankid,
-    										@RequestParam("scrollyearmonth") String scrollYearMonth) {
+    										@RequestParam("txt_year") String year,
+    										@RequestParam("scrollmonth") String scrollMonth) {
 		
 		Map<String, Object> response = new HashMap<>();
 		response.put("status", "error");
@@ -861,9 +830,12 @@ public class ScrollController {
 		if(bankid == "-1") { 
 			response.put("message", "Select Bank !");
 			return response;
+		}else if(year == null || year.length() !=4) {
+			response.put("message", "Enter valid year !");
+			return response;
 		}
-		else if(scrollYearMonth == "-1") {
-			response.put("message", "Select scroll year and month !");
+		else if(scrollMonth == "-1") {
+			response.put("message", "Select scroll month !");
 			return response;
 		}
 		else if (file.isEmpty()) {
@@ -931,6 +903,7 @@ public class ScrollController {
 			        int uploadedColListSize = uploadedColList.size();
 			        System.out.println("uploadedColListSize = "+uploadedColListSize);
 			        List<ScrollStage> listScroll = new ArrayList<>();
+			        String scrollYearMonth = year+scrollMonth;
 			        while ((line = reader.readLine()) != null) {
 
 			        	rowcount ++;

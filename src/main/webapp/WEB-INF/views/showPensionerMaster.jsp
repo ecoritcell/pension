@@ -4,7 +4,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Show pensioners' Data</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="./css/headerfooter.css">
 <link rel="stylesheet" href="./css/viewScrollData.css">
@@ -19,7 +19,7 @@
 			<h3 style="text-align: center;text-decoration: underline; padding: 0px;margin: 0px;">VIEW PENSIONERS' DATA</h3>
 			
 			<div id="div_tbl_scroll">
-				<table id="tbl_scroll" class="tableDesign">
+				<table id="tbl_scroll" class="rounded-table">
 				<thead id = "tbl_scroll_head">
 						<tr>
 							<th>SL NO.</th>
@@ -100,7 +100,6 @@
 <script type="text/javascript">
 
 
-
 let current_page = 0;
 const pagesize = ${pagesize};
 let total_no_records = 0;
@@ -116,7 +115,9 @@ $(document).ready(function(){
 });
 
 function viewPensionersData(){
-			    
+			   
+	$(pensionerTblBody).find("tr").remove();
+	console.log("pagesize =" +pagesize);
 		
 		$.ajax({
 	        url: "${pageContext.request.contextPath}/pensionmaster/getAllPensioners",
@@ -128,7 +129,8 @@ function viewPensionersData(){
 	        		
 	        		if(response.msg == "data exist"){
 	        			
-	        			total_no_records = response.total_pen;
+	        			total_no_records = response.tot_pen;
+						
 		        		let no_of_pages = Math.ceil(total_no_records/pagesize);
 		        		
 		        		let totrec_txt = "Total No. of Record in Pension Master: "+ total_no_records;
@@ -138,8 +140,7 @@ function viewPensionersData(){
 		        		let page_txt = "Pages("+(current_page+1)+"/"+no_of_pages+")";
 		        		$(span_page_info).text(page_txt);
 		        		$(div_confirm).show();
-		        		
-		        		
+		        				        		
 		        		renderPensionerData(response.data);
 		        		
 	        		}else{
@@ -167,6 +168,7 @@ function viewPensionersData(){
 function renderPensionerData(pensionerData){
 
 	let slno = current_page*pagesize;
+	console.log("current_page = "+current_page);
 	$.each(pensionerData, function(index, item) {			
 		
 		slno ++;
@@ -210,18 +212,16 @@ function renderPensionerData(pensionerData){
 		"<td>" + item.dependentname + "</td>" +
 		"<td>" + item.dependentdob + "</td>" +
 		"<td>" + item.dependentrelation + "</td>" +							
-		"</tr>";																	
-																													
+		"</tr>";																																					
 		$(pensionerTblBody).append(tableRow);
 	});
 }
-
 
 function btnPreviousClicked(ele){
 		
 	if(current_page>0){
 		current_page --;
-		submitClicked();		
+		viewPensionersData();		
 	}	
 }
 
@@ -231,7 +231,7 @@ function btnNextClicked(ele){
 		let no_of_pages = Math.ceil(total_no_records/pagesize)-1;
 		if(current_page != no_of_pages){
 			current_page ++;
-			submitClicked();
+			viewPensionersData();
 		}	
 	}	
 }

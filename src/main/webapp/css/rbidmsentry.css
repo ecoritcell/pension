@@ -10,9 +10,9 @@ header, footer { background: #333; color: #fff; padding: 10px; text-align: cente
 .content { flex: 1; padding: 20px; }
 */
 
-.form-container{
+/* .form-container{
 	margin: auto;
-}
+} */
 form {
  /* border: 1px solid #ccc;*/
   /*padding: 20px;*/
@@ -88,12 +88,15 @@ label {
       height: 100vh;
     }*/
 
+	#div-form-container{
+		width: 40%;
+	}
+	
     .form-container {
       background: #fff;
       padding: 25px;
       border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      width: 900px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);      
     }
 
     .form-container h2 {
@@ -144,21 +147,116 @@ label {
 
 #div_main_content{
 	display: flex;
-	flex-direction: column;
+	/* flex-direction: column; */
 	height: 100%;
+	padding-bottom: 16px;
+	gap:5px;
 }
 
 #div_tbl_scroll{
-	
-	flex: 1;
+		
+	width: 60%;
 	overflow: auto;		
 	/*height: 500px;*/
 }
 
 #confirm_div{
 	margin: auto;
-	padding: 25px;
+	padding: 20px;
 }
+
+#div_btn_container{
+	margin: auto;
+	text-align: center;
+}
+
+/* 
+==================================================
+ROUND ROUND TABLE DESIGN
+==================================================  
+*/
+
+.custom-rounded-table {
+    width: 100%;
+    border-collapse: separate;     /* IMPORTANT */
+    border-spacing: 0PX;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    
+}
+
+.custom-rounded-table th,
+.custom-rounded-table td {
+    border-right: 1px solid #d6d6d6;   
+    border-bottom: 1px solid #d6d6d6;  
+    /* padding: 10px; */
+}
+
+.custom-rounded-table th:last-child,
+.custom-rounded-table td:last-child {
+    border-right: none;
+}
+
+
+
+/* Header */
+.custom-rounded-table thead th {
+    background: #005e8a;
+    color: #fff;
+    padding: 10px;
+    text-align: left;
+}
+
+/* Body cells */
+/* .rounded-table td {
+    padding: 10px;
+    border-bottom: 1px solid #e5e5e5;    
+} */
+
+/* Remove bottom border for last row */
+.custom-rounded-table tfoot tr:last-child td {
+    border-bottom: none;
+}
+
+
+.custom-rounded-table thead tr th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.custom-rounded-table thead tr th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.custom-rounded-table tfoot tr:last-child td:first-child {
+    border-bottom-left-radius: 8px;
+}
+
+.custom-rounded-table tfoot tr:last-child td:last-child {
+    border-bottom-right-radius: 8px;
+}
+
+.custom-rounded-table td,
+.custom-rounded-table th {
+    padding: 6px 8px;
+    font-size: 14px;
+}
+
+.custom-rounded-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.custom-rounded-table thead th {
+    position: sticky;
+    top: 0;
+}
+
+/* Hover effect */
+.custom-rounded-table tbody tr:hover {
+    background-color: #f4f9ff;
+    /* background-color: #a6adba; */
+}
+
 
 /*#tbl_scroll{	
 	
@@ -172,7 +270,7 @@ label {
 }*/
 
 	
-@media (max-width: 500px) {
+/* @media (max-width: 500px) {
 	.form-container {
 		padding: 20px;		}
 	
@@ -183,4 +281,4 @@ label {
 				font-size: 15px;
 				padding: 12px;
 			}
-}
+} */

@@ -89,6 +89,9 @@
 	</nav>
 </header>
 
+<div id="pageLoader">
+    <div class="loader"></div>
+</div>
 
 <script>
     const profileIcon = document.getElementById('profileIcon');
@@ -105,5 +108,9 @@
             profileMenu.style.display = 'none';
         }
     });
+    
+    function showLoader() { document.getElementById("pageLoader").style.display = "flex"; }
+    function hideLoader() { document.getElementById("pageLoader").style.display = "none"; }
+    
 </script>
 

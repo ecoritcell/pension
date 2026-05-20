@@ -18,7 +18,7 @@ import com.itcbbs.pension.dao.StoppedNewReportProjection;
 
 public interface ScrollService {
 
-	public String getMaxScrollYearMonthForBank(int bankid); 
+	public List<String> getMonthsForBankAndYear(int bankid,String cal_year); 
 	public List<ScrollStage> saveCompleteScroll(List<ScrollStage> scrollObjects); 
 	public List<ScrollStage> getStageScrollDataByBankAndYearmonth(int bankid, String yearMonth,int currentpage,int page_size);
 	public String confirmScrollDataBybankidAndSYM(int bankid, String yearmonth);

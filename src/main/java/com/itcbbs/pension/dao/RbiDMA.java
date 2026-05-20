@@ -14,7 +14,7 @@ public class RbiDMA {
 
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-	  private int recordid;	  
+	  private Integer recordid;	  
 	  private int bankid;
 	  private String rbidmaperiod;
 	  private String transdate;
@@ -29,12 +29,18 @@ public class RbiDMA {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	public int getRecordid() {
+
+	
+	public Integer getRecordid() {
 		return recordid;
 	}
-	public void setRecordid(int recordid) {
+
+
+	public void setRecordid(Integer recordid) {
 		this.recordid = recordid;
 	}
+
+
 	public int getBankid() {
 		return bankid;
 	}

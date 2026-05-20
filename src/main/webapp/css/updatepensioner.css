@@ -22,7 +22,6 @@
 	padding-right: 20px;
 }
 
-
 #confirm_div{
 	
 	display: flex;
@@ -123,11 +122,12 @@ label {
 
     .form-container {
       background: #fff;
-      padding: 25px;
+      padding: 20px;
       border-radius: 10px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      width: 100%;
+      width: 80%;
 	  height: 100%;
+	  overflow-y: auto;
     }
 
     .form-container h2 {
@@ -139,12 +139,18 @@ label {
     .form-group {
       margin-bottom: 5px;
     }
-
+	legend{
+		font-weight: bold;
+		color: rgb(0, 128, 64);
+		background: rgb(192, 192, 192);		
+	}
+	
     label {
       display: block;
       margin-bottom: 6px;
       font-weight: bold;
       color: #444;
+	  font-size: 14px;
     }
 
     input, select, textarea {
@@ -153,7 +159,7 @@ label {
       border: 1px solid #ccc;
       border-radius: 6px;
       outline: none;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     input:focus, select:focus, textarea:focus {

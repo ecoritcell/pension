@@ -29,10 +29,8 @@ public interface ScrollRepository extends JpaRepository<Scroll, Integer> {
 	@Override
 	public List<Scroll> findAll();
 		
-	@Procedure(procedureName = "getMaxYearMonthForBank")
-	String getMaxYearMonthForBank(int bankid);
-	
-
+	@Procedure(procedureName = "getMonthsForBankAndYear")
+	List<String> getMonthsForBankAndYear(int bankid, String calyear);
 	
 	  @Procedure(procedureName = "getScrollDataCountByBankidAndPeriod") 
 	  int getScrollDataCountByBankidAndPeriod(int bankid, String scrollYearMonth);

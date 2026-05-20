@@ -31,8 +31,14 @@
 						</td>
 						
 						<td>
-							<label for="scrollyearmonth" class="label-design">Select Scroll Month:</label>
-							<select id="scrollyearmonth" name="scrollyearmonth" onchange="scrollYearMonthChanged(this)" class="select-design">
+							<label for="txt_year" class="label-design">Year:</label>
+							<input class="input-design" type="text" id="txt_year" name ="txt_year"  placeholder="YYYY" maxlength="4" pattern="\d{4}" 
+							title="Please enter exactly 4 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')" onblur="yearChanged(this)" disabled="disabled" required>
+						</td>
+						
+						<td>
+							<label for="scrollmonth" class="label-design">Month:</label>
+							<select id="scrollmonth" name="scrollmonth" onchange="scrollMonthChanged(this)" class="select-design" disabled="disabled">
 							  <option value="-1">-- Select --</option>						  
 							</select>
 						</td>
@@ -184,53 +190,107 @@ function loadAllBank(){
     });
 }
 
+function clearBottomTableData(){
+	var $scrollTblBody = $("#tbl_scroll_body");		    
+	$scrollTblBody.find("tr").remove();
+	fileInput.value = '';
 
-function bankChanged(ele){
-	 
-	$('#scrollyearmonth option[value!="-1"]').remove();	
-	let bank_id = $(ele).val();
-	if(bank_id == null)
-		bank_id = 0;
-	var bankidData = {
-			bankid: bank_id			
-        };
+	$(div_pageination_container).hide();
+	$(span_tot_records).hide();
+	btnupload.disabled = true;
+	fileInput.disabled = true;
+	btnconfirm.disabled = true;
+	btndelete.disabled = true;		  
+	
 
-	$.ajax({
-        url: "${pageContext.request.contextPath}/scroll/getYearMonthListByBankid",
-        type: "GET",
-        data:{bankid: bank_id},
-        success: function (response) {
-        	
-        	$.each(response, function(index, yearmonth) {				
-				let option = '<option value="'+yearmonth+'">'+yearmonth+'</option>';
-				$('#scrollyearmonth').append(option);				
-			})        	
-        },
-        error: function () {
-            alert("Something went wrong.Try after sometime !");
-        }
-    });
+}
+
+function yearChanged(ele){
+	
+	$('#scrollmonth option[value!="-1"]').remove();		
+	$("#scrollmonth").prop("disabled",true);
+	clearBottomTableData();
+	
+	let bank_id = $(banks).val();
+	let year =  $(ele).val();
+
+	if(bank_id !=null && bank_id !="-1" && year != null && year.length === 4){
+		
+		$.ajax({
+	        url: "${pageContext.request.contextPath}/scroll/getMonthsForBankAndYear",
+	        type: "GET",
+	        data:{bankid: bank_id,
+	        	calender_year:year},
+	        success: function (response) {
+	        	
+	        	$.each(response, function(index, month) {				
+					let option = '<option value="'+month+'">'+month+'</option>';
+					$('#scrollmonth').append(option);				
+				})        	
+				
+	        	$("#scrollmonth").prop("disabled",false);
+
+	        },
+	        error: function () {
+	            alert("Something went wrong.Try after sometime !");
+	        }
+	    });
+		
+	}else if(year != null && year.length != 0){
+		alert("Enter valid year.");
+	}
+
 	
 }
 
-function scrollYearMonthChanged(ele){	
+function bankChanged(ele){
+	 
+	$("#txt_year").val("");
+	$('#scrollmonth option[value!="-1"]').remove();	
+	$("#scrollmonth").prop("disabled",true);
+	clearBottomTableData();
+		
+	let bank_id = $(ele).val();
+	if(bank_id == null || bank_id == "-1"){
+		$("#txt_year").prop("disabled",true);
+	}		
+	else{		
+		$("#txt_year").prop("disabled",false);	
+	}
+}
+
+
+function scrollMonthChanged(ele){	
 	getDataFromServer();
 }
 
 function getDataFromServer(){
 		
+	
 	var $scrollTblBody = $("#tbl_scroll_body");		    
 	$scrollTblBody.find("tr").remove();
+	fileInput.value = '';
 
 	
 	let  bank_id = $('#banks').val();	
-	let scrollyearmonth = $("#scrollyearmonth").val();
-	if(bank_id == "-1")
+	let year = $("#txt_year").val();
+	let scrollmonth = $("#scrollmonth").val();
+	if(bank_id == "-1"){
+		clearBottomTableData();
 		alert("Select Bank.");
-	else if(scrollyearmonth == "-1")
-		alert("Select Scroll Year Month.");
+	}		
+	else if(year == null || year.length != 4){
+		clearBottomTableData();
+		alert("Enter valid year.");
+	}		
+	else if(scrollmonth == "-1"){
+		clearBottomTableData();
+		alert("Select scroll month.");
+	}		
 	else{
 		
+		showLoader();
+		let scrollyearmonth = year+scrollmonth;
 		$.ajax({
 	        url: "${pageContext.request.contextPath}/scroll/getStageScrollDataByBankAndYM",
 	        type: "GET",
@@ -272,7 +332,10 @@ function getDataFromServer(){
 				},
 	        error: function () {
 	            alert("Something went wrong.Try after sometime !");
-	        }
+	        },
+	       complete: function (){
+	    	   hideLoader();
+	       }
 	    });
 		
 		
@@ -283,17 +346,21 @@ function getDataFromServer(){
 function uploadClicked(){
 	
 	let bankid = $("#banks").val();
-	let scrollYearMonth = $("#scrollyearmonth").val();
+	let year = $("#txt_year").val();
+	let scrollMonth = $("#scrollmonth").val();
 	let file = $("#scroll-file").val();
 	console.log("file = "+file);
 	if(bankid == "-1")
 		alert("Select Bank.");
-	else if(scrollYearMonth == "-1")
-		alert("Select Scroll Year Month.");
+	else if(year == null || year.length !=4)
+		alert("Enter valid year.");
+	else if(scrollMonth == "-1")
+		alert("Select scroll month.");
 	else if(file === "")
 		alert("Select scroll file.");
 	else{
 		
+		showLoader();
 		var formData = new FormData($("#scrollform")[0]);
 		$.ajax({
 	        url:  "${pageContext.request.contextPath}/scroll/uploadScrollData",
@@ -302,15 +369,15 @@ function uploadClicked(){
 	        contentType: false,
 	        processData: false,
 	        success: function (response) {
-	        	clearForm();
+	        	/* clearForm(); */
 	        	let status = response.status;
 	        	if(status == "success"){
 	        		
 	        		/* btnconfirm.disabled = false;
 	        		btndelete.disabled = false;	
-	        		renderScrollData(response.scrolls); */	        		
-	        		/* getDataFromServer(); */
-	        		alert("Data uploaded successfully");
+	        		renderScrollData(response.scrolls); */
+	        		alert("Data uploaded successfully"); 
+	        		 getDataFromServer();
 	        	}	        		
 	        	else{
 	        		
@@ -323,6 +390,10 @@ function uploadClicked(){
 	        error: function () {
 	        	clearForm();
 	            alert("Something went wrong.Try after sometime !");
+	        },
+	        complete : function(){
+	        	
+	        	hideLoader();
 	        }
 	    });
 	}	
@@ -382,9 +453,12 @@ function renderScrollData(scrollData){
 function btnConfirmClicked(){
 	
 	let bank_id = $("#banks").val();
-	let scroll_YearMonth = $("#scrollyearmonth").val();
-	if(bank_id != "-1" && scroll_YearMonth != "-1"){
+	let year = $("#txt_year").val();
+	let scroll_Month = $("#scrollmonth").val();
+	if(bank_id != "-1" && year !=null && year.length == 4 && scroll_Month != "-1"){
 		
+		showLoader();
+		let scroll_YearMonth = year+scroll_Month;
 		var userData = {
 				bankid: bank_id,
 				scrollyearmonth: scroll_YearMonth
@@ -412,6 +486,10 @@ function btnConfirmClicked(){
 	        	
 	            alert("Something went wrong.Try after sometime !");
 	            location.reload();
+	        },
+	        complete: function (){
+	        	
+	        	hideLoader();
 	        }
 	    });
 	}else{
@@ -422,9 +500,12 @@ function btnConfirmClicked(){
 function btnDeleteClicked(){
 
 	let bank_id = $("#banks").val();
-	let scroll_YearMonth = $("#scrollyearmonth").val();
-	if(bank_id != "-1" && scroll_YearMonth != "-1"){
+	let year = $("#txt_year").val();
+	let scroll_Month = $("#scrollmonth").val();
+	if(bank_id != "-1" && year != null && year.length == 4 && scroll_Month != "-1"){
 		
+		showLoader();
+		let scroll_YearMonth = year+scroll_Month;
 		var userData = {
 				bankid: bank_id,
 				scrollyearmonth: scroll_YearMonth
@@ -452,6 +533,9 @@ function btnDeleteClicked(){
 	        	
 	            alert("Something went wrong.Try after sometime !");
 	            location.reload();
+	        },
+	        complete: function (){
+	        	hideLoader();
 	        }
 	    });
 	}else{
@@ -464,7 +548,8 @@ function btnDeleteClicked(){
 function clearForm(){
 
 	$('#banks').val('-1');
-	$('#scrollyearmonth option[value!="-1"]').remove();
+	$('#txt_year').val("");
+	$('#scrollmonth option[value!="-1"]').remove();
 	fileInput.value = '';
 	errorMessage.textContent = ''; 
 	btnupload.disabled = true;

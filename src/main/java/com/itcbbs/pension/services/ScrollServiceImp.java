@@ -33,11 +33,9 @@ public class ScrollServiceImp implements ScrollService {
 	ScrollStageRepository ssr;
 
 	@Transactional
-	public String getMaxScrollYearMonthForBank(int bankid) {
-		String maxYearMonth = sr.getMaxYearMonthForBank(bankid);
-		if (maxYearMonth == null)
-			maxYearMonth = "";
-		return maxYearMonth;
+	public List<String> getMonthsForBankAndYear(int bankid,String cal_year) {
+		List<String> monthList = sr.getMonthsForBankAndYear(bankid,cal_year);
+		return monthList;
 	}
 
 	@Transactional

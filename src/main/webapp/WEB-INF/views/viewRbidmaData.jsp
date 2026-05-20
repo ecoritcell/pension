@@ -45,7 +45,7 @@
 			</div>
 			
 			<div id="div_tbl_scroll">
-				<table id="tbl_scroll" class="tableDesign">
+				<table id="tbl_scroll" class="rounded-table">
 				<thead id = "tbl_scroll_head">
 						<tr>
 							<th>SL NO.</th>

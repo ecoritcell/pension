@@ -16,16 +16,19 @@
     <jsp:include page="header.jsp" />
     
     <main class="page">
+    
 	<div id="div_main_content">
-		<div class="form-container">
-			<p class="headerp">ADD RBI DMS DETAIL</p>
-	
+		<div id="div-form-container" class="form-container">
+			<p class="headerp" id="title-para">ADD RBI DMS DETAIL</p>
 			<form name="RBIDMSSubmit" id="rbiDMSSubmit" action="#">
 			
-				<table class="table" style="width: 100%">
+				<table class="table" style="width: 100%;">
 
 					<TR class="success">
-						<TD>
+						<td hidden="true">
+							<input type="text" id="txt_recordid" name="txt_recordid" hidden="true">
+						</td>
+						<TD>							
 							<div class="form-group has-success">
 								<label>Bank Name:<code><i class="fa fa-asterisk"></i></code></label> 
 								<select id="banks" name="banks" onchange="bankChanged(this)">
@@ -34,29 +37,37 @@
 							</div>
 						</TD>
 						
+						<td>
+							<div class="form-group has-success">
+								<label>Year:<code><i class="fa fa-asterisk"></i></code></label>
+								<input class="input-design" type="text" id="txt_year" name ="txt_year"  placeholder="YYYY" maxlength="4" pattern="\d{4}" 
+								title="Please enter year" oninput="this.value = this.value.replace(/[^0-9]/g, '')" onblur="yearChanged(this)" required>
+							</div>
+						</td>
+						
 						<TD>
 							<div class="form-group has-success">
-								<label>RBI DMA Period:<code>
-										<i class="fa fa-asterisk"></i>
-									</code></label>
-								<select id="rbidmayearmonth" name="rbidmayearmonth" onchange="rbidmaYearMonthChanged(this)">
+								<label>Month:<code><i class="fa fa-asterisk"></i></code></label>
+								<select id="rbidmamonth" name="rbidmamonth" onchange="rbidmaMonthChanged(this)">
 							  		<option value="-1">-- Select --</option>						  
 								</select>
 							</div>
 						</TD>
 						
+					</TR>
+					
+					<TR class="success" >
+						
 						<TD>
-							<div class="form-group has-success">
+							<div class="form-group has-success" >
 								<label>Transaction Date:<code>
 										<i class="fa fa-asterisk"></i>
 									</code></label> <input name="trans_date" id="trans_date" type="date"
 									class="form-control" placeholder="Enter Transaction Date"
 									required />
 							</div>
+														
 						</TD>
-					</TR>
-					
-					<TR class="success">
 						
 						<TD>
 							<div class="form-group has-success">
@@ -66,8 +77,12 @@
 									class="form-control" placeholder="Enter Settlement Date"
 									required />
 							</div>
-						</TD>
+							
+						</TD> 
 						
+					</TR>
+					<TR class="success">
+											
 						<TD>
 							<div class="form-group has-success">
 								<label>Receipt Amount:<code><i class="fa fa-asterisk"></i></code></label> 								
@@ -83,9 +98,7 @@
 									placeholder="Enter Payment Amount" required />
 							</div>
 						</TD>
-						
-					</TR>
-					<TR class="success">
+					
 						<TD>
 							<div class="form-group has-success">
 								<label>Net Amount Paid:<code> <i class="fa fa-asterisk"></i></code></label> 
@@ -93,50 +106,78 @@
 									placeholder="Enter Net Paid Amount" required />
 							</div>
 						</TD>
-						<TD class="formheader" align="center" style="text-align: right; vertical-align: bottom;">
-							<div class="form-group">
-								<button class="custom_button" type="button" onclick="submitClicked()">SUBMIT</button>
-							</div>
-							
-						</TD>
-						<TD class="formheader" align="center" style="text-align: left; vertical-align: bottom;">
-							<div class="form-group">
-								<button class="custom_button" type="button" onclick="clearform()">CLEAR</button>
-							</div>
-							
-						</TD>
 
 					</TR>
+					
+					<tr class="success">
+					
+					
+						<TD colspan="3" class="formheader" align="center" style="text-align: right; vertical-align: bottom;">
+							<br>
+							<div style="display: flex; gap:10px; justify-content: center; align-content: center;">
+								
+								<div id="div-submit" class="form-group">
+									<button class="custom_button" type="button" onclick="performAction('submit')">SUBMIT</button>
+								</div>
+								
+								<div id="div-update" class="form-group" style="display: none;">
+									<button class="custom_button" type="button" onclick="performAction('update')">UPDATE</button>
+								</div>
+															
+								<div id="div-clear" class="form-group">
+									<button class="custom_button" type="button" onclick="clearform()">CLEAR</button>
+								</div>
+							</div>
+									
+							
+						</TD>
+						<!-- <TD class="formheader" align="center" style="text-align: left; vertical-align: bottom;">
+							<br>
+							<div class="form-group">
+								<button class="custom_button" type="button" onclick="clearform()">CLEAR</button>
+							</div>							
+						</TD>
+						
+						<TD class="formheader" align="center" style="text-align: left; vertical-align: bottom;">
+							<br>
+							<div class="form-group">
+								<button class="custom_button" type="button" onclick="updateClicked()">CLEAR</button>
+							</div>							
+						</TD> -->
+						
+					</tr>
 				</table>
 				<!-- <small id="db_check_msg"></small><br> -->
 			</form>
 		</div>
 		
-		<div id="div_tbl_scroll">
-				<table id="tbl_scroll" class="tableDesign">
-				<thead id = "tbl_scroll_head">
-						<tr>
-							<th>SL NO.</th>
-							<th>DATE OF TRANSACTIONS</th>
-							<th>DATE OF SETTLEMENT</th>
-							<th>RECEIPT AMOUNT</th>
-							<th>PAYMENT AMOUNT</th>
-							<th>NET AMOUNT</th>
-						</tr>
-				</thead>
-				<tbody id="tbl_scroll_body">	</tbody>
-				<tfoot id="tbl_scroll_footer"></tfoot>
-				</table>
+		<div id="div_tbl_scroll" class="form-container">
+				<div>
+					<table id="tbl_scroll" class="custom-rounded-table">
+					<thead id = "tbl_scroll_head">
+							<tr>
+								<th>SL NO.</th>
+								<th>DATE OF TRANSACTIONS</th>
+								<th>DATE OF SETTLEMENT</th>
+								<th>RECEIPT AMOUNT</th>
+								<th>PAYMENT AMOUNT</th>
+								<th>NET AMOUNT</th>
+								<th>EDIT</th>
+								<th>DELETE</th>
+							</tr>
+					</thead>
+					<tbody id="tbl_scroll_body"></tbody>
+					<tfoot id="tbl_scroll_footer"></tfoot>
+					</table>
+				</div>
+				
+				<div id="confirm_div">					
+					<div id="div_btn_container" hidden="true">
+						<button id="btn_confirm" class="custom_button" onclick="btnConfirmClicked()">Confirm</button>
+					</div>
+				</div>
 		</div>
 		
-		<div id="confirm_div">		
-			
-			<div id="div_btn_container" hidden="true">
-				<button id="btn_confirm" class="custom_button" onclick="btnConfirmClicked()">Confirm</button>
-			</div>
-			
-			
-		</div>
 	</div>		
 	</main>
 </body>
@@ -181,24 +222,36 @@ function loadAllBank(){
 function bankChanged(ele){
 	
 	clearTableData();
-	$('#rbidmayearmonth option[value!="-1"]').remove();
+	$('#txt_year').val("");
+	$('#rbidmamonth option[value!="-1"]').remove();
 
-	let bank_id = $(ele).val().trim();
-	if(bank_id ==null || bank_id == "-1")
-		alert("Select bank.");
-	else
-		loadRbiDmaPeriod(bank_id);
+	
 }
 
-function loadRbiDmaPeriod(bank_id){
+function yearChanged(ele){
+	
+	clearTableData();
+	$('#rbidmamonth option[value!="-1"]').remove();
+	let bank_id = $("#banks").val().trim();	
+	let year = $(ele).val().trim();
+	
+	if(bank_id == null || bank_id == "-1")
+		alert("Select bank.");
+	else if(year == null || year.length != 4)
+		alert("Enter valid year.");
+	else
+		loadRbiDmaPeriod(bank_id,year);
+}
+
+function loadRbiDmaPeriod(bank_id,year){
 	
 	
-	if(bank_id.length > 0 && bank_id !="-1"){
+	if(bank_id.length > 0 && bank_id !="-1" && year.length == 4){
 		
 		$.ajax({
-	        url: "${pageContext.request.contextPath}/rbidms/getRbiDmaPeriodsByBankid",
+	        url: "${pageContext.request.contextPath}/rbidms/getExistingRbiDmaPeriodByBankidAndYear",
 	        type: "GET",
-	        data:{bankid: bank_id},
+	        data:{bankid: bank_id, dma_year: year},
 	        contentType: "application/json",        
 	        success: function (response) {
 	        	
@@ -207,7 +260,7 @@ function loadRbiDmaPeriod(bank_id){
 	            	$.each(response.data, function(index, rbidmaperiod) {			
 	            		
 	    				let option = '<option value="'+rbidmaperiod+'">'+rbidmaperiod+'</option>';
-	    				$('#rbidmayearmonth').append(option);				
+	    				$('#rbidmamonth').append(option);				
 	    			})   
 	            	
 	            } else {
@@ -220,24 +273,28 @@ function loadRbiDmaPeriod(bank_id){
 	    });
 	}else{
 		
-		alert("Inavlid bank.");
+		alert("Inavlid bank or year.");
 	}
 	
 }
 
 
 
-function rbidmaYearMonthChanged(ele){
+function rbidmaMonthChanged(ele){
 	
 	clearTableData();
 	let bank_id = $("#banks").val().trim();
-	let selected_period = $(ele).val().trim();
+	let year = $("#txt_year").val().trim();
+	let month = $(ele).val().trim();
 	if(bank_id == null || bank_id== "-1")
 		alert("Select Bank.");
-	else if(selected_period == null || selected_period == "-1")
-		alert("Select RBI DMA Period.");
+	else if(year == null || year.length != 4 )
+		alert("Enter valid year.");
+	else if(month == null || month == "-1")
+		alert("Select month.");
 	else{
 	
+		let selected_period = year+month;
 		
 		$.ajax({
 	        url: "${pageContext.request.contextPath}/rbidms/getRbiDmaDataByBankidAndPeriod",
@@ -262,6 +319,22 @@ function rbidmaYearMonthChanged(ele){
 	            		"<td>" + item.receiptamt + "</td>" +
 	            		"<td>" + item.paymentamt + "</td>" +
 	            		"<td>" + item.netpaidamt + "</td>" +
+	            		
+	            		"<td>" +
+	      			    "<span onclick = editSpanCliked(this) title='Edit' style='cursor:pointer;' class='edit-btn' " +
+	      			    "data-id='" + item.recordid + "'" +
+	      			  	"data-bankid='" + item.bankid + "'" +
+	      			  	"data-rbidmaperiod='" + item.rbidmaperiod + "'" +
+	      			    "data-transdate='" + item.transdate + "'" +
+	      			    "data-settlementdate='" + item.settlementdate + "'" +
+	      			    "data-receiptamt=\"" + item.receiptamt + "\"" +
+	      			    "data-paymentamt=\"" + item.paymentamt + "\"" +
+	      			    "data-netpaidamt=\"" + item.netpaidamt + "\"" +      ">✏️</span>" +
+      			        "</td>" +
+              			"<td><a onclick='deleteClicked("+item.recordid+")'> <span title='Delete' style='cursor:pointer; margin-left:10px;'>🗑️</span> </a></td>"
+	            		
+	            		
+	            		
 	            		"</tr>";
 	            		
 	            		$(scrollTblBody).append(tableRow);			
@@ -275,6 +348,8 @@ function rbidmaYearMonthChanged(ele){
                 		"<td id='receipt_amt_td'>" + receipt_amt + "</td>" +
                 		"<td id='payment_amt_td'>" + payment_amt + "</td>" +
                 		"<td id='net_amt_td'>" + net_amt + "</td>" +
+                		"<td></td>" +
+                		"<td></td>" +
                 		"</tr>";
                 		
                 		$(scrollTblFooter).append(tableFooter);	
@@ -295,23 +370,30 @@ function rbidmaYearMonthChanged(ele){
 	
 }
 
-function submitClicked()
+function performAction(action)
 {
 	//alert("Bank Name");
-	let penPeriod =  document.getElementById("rbidmayearmonth").value.trim();
+	let recordid = document.getElementById("txt_recordid").value.trim();
 	let bankid =  document.getElementById("banks").value.trim();
+	let month =  document.getElementById("rbidmamonth").value.trim();
+	let year =  document.getElementById("txt_year").value.trim();
 	let transDate =  document.getElementById("trans_date").value.trim();
 	let settlmntDate =  document.getElementById("settlmnt_date").value.trim();
 	let receiptAmt =  document.getElementById("receipt_amt").value.trim();
 	let paymentAmt =  document.getElementById("payment_amt").value.trim();
 	let netpaidAmt =  document.getElementById("net_paid").value.trim();
 	//let userName =  document.getElementById("username").value.trim();
-	
-	if(bankid.length==0 || bankid == '-1'){	
+	if(action === "update" && (recordid.length === 0 || recordid === "-1")){
+		alert("Some eror occurred. Please try later !");	
+	}		
+	else if(bankid.length==0 || bankid == '-1'){	
 		alert("Select Bank Name");
 	}
-	else if(penPeriod.length==0 || penPeriod == '-1'){
-		alert("Select Rbi Period");
+	else if(year == null || year.length==0 || year.length != 4){
+		alert("Enter valid year.");
+	}
+	else if(month.length==0 || month === '-1'){
+		alert("Select month.");
 	}
 	else if(transDate.length==0){	
 		alert("Select Transaction date.");
@@ -330,31 +412,42 @@ function submitClicked()
 	}
 	else{
 		
+		let penPeriod = year+month;
 		transDate = transDate.replace(/-/g,"");
 		settlmntDate = settlmntDate.replace(/-/g,"");
 		var userData = {
 			
+				user_action:action,
+				recordid: recordid,
 				bankid: bankid,
 				rbidmaperiod: penPeriod,
 				transdate: transDate,
 				settlementdate: settlmntDate,
 				receiptamt: receiptAmt,
 				paymentamt: paymentAmt,
-				netpaidamt: netpaidAmt,
+				netpaidamt: netpaidAmt
 				
             };
 		
 		$.ajax({
-            url: "${pageContext.request.contextPath}/rbidms/insertdms",
-            type: "POST",
-            contentType: "application/json",
-            data: JSON.stringify(userData),
+            url: "${pageContext.request.contextPath}/rbidms/insertUpdateDms",
+            type: "POST",           
+            data: userData,
             success: function (response) {
             	
                 if (response.status === "success") {
-                	addNewRbiRecordToTheTable(response.data);
-                	clerPartForm();
                 	
+                	if(action === "submit"){
+                		/* addNewRbiRecordToTheTable(response.data); */                		
+                    	clerPartForm();	
+                    	$("#rbidmamonth").trigger("change");
+                	}else if(action === "update"){
+                	
+                		alert("Data updated successfully !");
+                		clerPartForm();
+                		$("#rbidmamonth").trigger("change");                		                		
+                	}
+                	                	
                 } else if(response.status === "record already exist"){
                 	
                 	alert("Record already exist for the selected date.");
@@ -374,7 +467,7 @@ function submitClicked()
 	}
 }
 
-function addNewRbiRecordToTheTable(rbidmaObj){
+/* function addNewRbiRecordToTheTable(rbidmaObj){
 	
 	slno ++;
 	receipt_amt +=rbidmaObj.receiptamt;
@@ -387,6 +480,21 @@ function addNewRbiRecordToTheTable(rbidmaObj){
 	"<td>" + rbidmaObj.receiptamt + "</td>" +
 	"<td>" + rbidmaObj.paymentamt + "</td>" +
 	"<td>" + rbidmaObj.netpaidamt + "</td>" +
+	
+	"<td>" +
+	    "<span onclick = editSpanCliked(this) title='Edit' style='cursor:pointer;' class='edit-btn' " +
+	    "data-id='" + item.recordid + "'" +
+	  	"data-bankid='" + item.bankid + "'" +
+	  	"data-rbidmaperiod='" + item.rbidmaperiod + "'" +
+	    "data-transdate='" + item.transdate + "'" +
+	    "data-settlementdate='" + item.settlementdate + "'" +
+	    "data-receiptamt=\"" + item.receiptamt + "\"" +
+	    "data-paymentamt=\"" + item.paymentamt + "\"" +
+	    "data-netpaidamt=\"" + item.netpaidamt + "\"" +      ">✏️</span>" +
+      "</td>" +
+	"<td><a onclick='deleteClicked("+item.recordid+")'> <span title='Delete' style='cursor:pointer; margin-left:10px;'>🗑️</span> </a></td>"
+	
+	
 	"</tr>";
 	$(scrollTblBody).append(tableRow);
 	
@@ -399,6 +507,8 @@ function addNewRbiRecordToTheTable(rbidmaObj){
 		"<td id='receipt_amt_td'>" + receipt_amt + "</td>" +
 		"<td id='payment_amt_td'>" + payment_amt + "</td>" +
 		"<td id='net_amt_td'>" + net_amt + "</td>" +
+		"<td></td>" +
+		"<td></td>" +
 		"</tr>";
 		
 		$(scrollTblFooter).append(tableFooter);	
@@ -416,23 +526,30 @@ function addNewRbiRecordToTheTable(rbidmaObj){
 		
 
 	
-}
+} */
 
 function btnConfirmClicked(){
-	
-	let penPeriod =  document.getElementById("rbidmayearmonth").value.trim();
+
 	let bankid =  document.getElementById("banks").value.trim();
+	let year =  document.getElementById("txt_year").value.trim();
+	let month =  document.getElementById("rbidmamonth").value.trim();
 	
 	if(bankid.length==0 || bankid == '-1'){	
-		alert("Select Bank Name");
+		alert("Select Bank Name.");
 	}
-	else if(penPeriod.length==0 || penPeriod == '-1'){
-		alert("Select Rbi Period");
+	else if(year == null ||  year.length==0 || year.length != 4){
+		alert("Enter valid year.");
+	}
+	else if(month.length==0 || month == '-1'){
+		alert("Select month.");
 	}else{
 		
-		var inputData = {			
+		
+		let penPeriod = year + month;
+		
+		let inputData = {			
 				bankid: bankid,
-				rbidmaperiod: penPeriod,
+				rbidmaperiod: penPeriod
 	        };
 		
 		$.ajax({
@@ -465,23 +582,38 @@ function btnConfirmClicked(){
 }
 function clerPartForm(){
 	
+	$("#title-para").html("ADD RBI DMS DETAIL");
+	$("#txt_recordid").val("");
+	
 	$("#trans_date").val("");
 	$("#settlmnt_date").val("");
 	$("#receipt_amt").val("");
 	$("#payment_amt").val("");
 	$("#net_paid").val("");	
+	
+	$("#div-submit").css("display","block");
+	$("#div-update").css("display","none");
 }
 
 function clearform(){
 	
+	
+	$("#title-para").html("ADD RBI DMS DETAIL");
+	$("#txt_recordid").val("");
 	$("#banks").val("-1");
-	$("#rbidmayearmonth").val("-1");
-	$("#settlmnt_date").val("");
+	$("#txt_year").val("");
+	$("#rbidmamonth").val("-1");
+	
+
 	$("#trans_date").val("");
 	$("#settlmnt_date").val("");
 	$("#receipt_amt").val("");
 	$("#payment_amt").val("");
 	$("#net_paid").val("");	
+	
+	$("#div-submit").css("display","block");
+	$("#div-update").css("display","none");
+
 	
 	clearTableData();
 	
@@ -495,6 +627,79 @@ function clearTableData(){
 
 }
 
+function editSpanCliked(ele){
+	
+	$("#title-para").html("UPDATE RBI DMS DETAIL");
+	$("#div-submit").css("display","none");
+	$("#div-update").css("display","block");
+	
+	let recordid =  $(ele).data('id');
+	let bankid =  $(ele).data('bankid');
+    let rbidmaperiod =  ""+$(ele).data('rbidmaperiod');
+    let transdate =  formatToUIDate(""+$(ele).data('transdate'));
+    let settlementdate = formatToUIDate(""+$(ele).data('settlementdate'));
+    let receiptamt =$(ele).data('receiptamt');
+    let paymentamt =  $(ele).data('paymentamt');
+    let netpaidamt =  $(ele).data('netpaidamt');
+    
+    let year = "";
+    let month = "";
+    if(rbidmaperiod.length == 6){
+    	
+    	year = rbidmaperiod.slice(0,4);
+    	month = rbidmaperiod.slice(-2);
+    }
+    
+    
+    $("#txt_recordid").val(recordid);
+	$("#banks").val(bankid);
+	$("#txt_year").val(year);
+	$("#rbidmamonth").val(month);
+	
+	$("#trans_date").val(transdate);
+	$("#settlmnt_date").val(settlementdate);
+	$("#receipt_amt").val(receiptamt);
+	$("#payment_amt").val(paymentamt);
+	$("#net_paid").val(netpaidamt);	
+    
+    
+}
+
+
+function deleteClicked(recordid){
+	
+	console.log("recordid =" +recordid);
+	var userData = {			
+			user_action:"delete",
+			recordid: recordid,			
+        };
+	
+	$.ajax({
+        url: "${pageContext.request.contextPath}/rbidms/insertUpdateDms",
+        type: "POST",           
+        data: userData,
+        success: function (response) {
+        	
+            if (response.status === "success") {
+            	
+            	alert("Data deleted successfully !");
+        		clerPartForm();
+        		$("#rbidmamonth").trigger("change");  
+            	                	
+            }else {
+            	
+                alert("Error: failed to delete record.");
+                window.location.reload();
+            }
+            
+        },
+        error: function () {
+            alert("Something went wrong!");
+            window.location.reload();
+
+        }
+    });
+}
 
 </script>
 </html>
